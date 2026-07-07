@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Browser Intelligence — Console</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ===== Auth gate ===== -->
+  <section id="authScreen" class="auth-screen">
+    <div class="auth-card">
+      <div class="brand">
+        <span class="brand-mark">◍</span>
+        <span class="brand-name">BROWSER INTELLIGENCE</span>
+      </div>
+      <p class="auth-tag">Sign in to open your console.</p>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-tab="login">Sign in</button>
+        <button class="auth-tab" data-tab="register">Create account</button>
+      </div>
+
+      <form id="loginForm" class="auth-form">
+        <label>Email
+          <input type="email" id="loginEmail" required autocomplete="email" />
+        </label>
+        <label>Password
+          <input type="password" id="loginPassword" required autocomplete="current-password" />
+        </label>
+        <button type="submit" class="btn btn-primary">Enter console</button>
+        <p class="auth-error" id="loginError"></p>
+      </form>
+
+      <form id="registerForm" class="auth-form hidden">
+        <label>Email
+          <input type="email" id="registerEmail" required autocomplete="email" />
+        </label>
+        <label>Password <span class="hint">min 8 characters</span>
+          <input type="password" id="registerPassword" required minlength="8" autocomplete="new-password" />
+        </label>
+        <button type="submit" class="btn btn-primary">Create account</button>
+        <p class="auth-error" id="registerError"></p>
+      </form>
+
+      <p class="auth-footnote">Connects to <code id="apiBaseLabel"></code></p>
+    </div>
+  </section>
+
+  <!-- ===== Dashboard ===== -->
+  <div id="dashboard" class="dashboard hidden">
+
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">◍</span>
+        <span class="brand-name">BROWSER INTELLIGENCE</span>
+      </div>
+      <div class="topbar-actions">
+        <span class="user-email" id="userEmail"></span>
+       
+        <button class="btn btn-ghost" id="refreshBtn">Refresh</button>
+        <button class="btn btn-accent" id="analyzeBtn">Run analysis</button>
+       
+        <button class="btn btn-ghost" id="logoutBtn">Sign out</button>
+      </div>
+    </header> 
+
+    <div class="pulse-strip" id="pulseStrip" aria-hidden="true"></div>
+
+    <main class="content">
+
+      <section class="stats-row">
+        <div class="stat-card">
+          <span class="stat-label">Sites tracked</span>
+          <span class="stat-value" id="statSites">—</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Total visits</span>
+          <span class="stat-value" id="statVisits">—</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Top category</span>
+          <span class="stat-value stat-value-text" id="statTopCategory">—</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Last analyzed</span>
+          <span class="stat-value stat-value-text" id="statLastAnalyzed">—</span>
+        </div>
+      </section>
+
+      <section class="panel-grid panel-grid-single">
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Overview</h2>
+            <span class="panel-sub">a profile built from your whole history, not just one day</span>
+          </div>
+          <button type="button" class="btn btn-accent btn-small" id="overviewBtn">✨ Generate overview</button>
+          <div id="overviewText" class="overview-text hidden"></div>
+        </div>
+      </section>
+
+      <section class="panel-grid">
+
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Interest breakdown</h2>
+            <span class="panel-sub">visits by category</span>
+          </div>
+          <div id="categoryBars" class="category-bars">
+            <p class="empty-state">No categorized activity yet. Post some history, then run analysis.</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Trending now</h2>
+            <span class="panel-sub">rising vs. the prior week</span>
+          </div>
+          <div id="trendingChips" class="trending-chips">
+            <p class="empty-state">Nothing trending yet.</p>
+          </div>
+        </div>
+
+      </section>
+
+      <section class="panel-grid panel-grid-single">
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Interest waves</h2>
+            <span class="panel-sub">category volume by week, across your whole history</span>
+          </div>
+          <div class="waves-chart-wrap">
+            <canvas id="wavesChart"></canvas>
+            <p class="empty-state hidden" id="wavesEmpty">Not enough history yet to chart trends.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel-grid panel-grid-single">
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Growth timeline</h2>
+            <span class="panel-sub">grouped by when each site was first visited</span>
+          </div>
+          <p class="timeline-note">
+            Each entry appears under the date it was <em>first</em> visited — this traces when new interests started, not every individual visit.
+          </p>
+          <div id="timelineTree" class="timeline-tree">
+            <p class="empty-state">No history yet.</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

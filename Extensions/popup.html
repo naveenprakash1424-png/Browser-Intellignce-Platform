@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Browser Intelligence</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+
+  <!-- ===== Sign-in gate (shown until logged in) ===== -->
+  <section id="authSection" class="auth-section">
+    <h1>Browser Intelligence</h1>
+    <p class="auth-tag">Sign in to sync your history to the backend.</p>
+    <form id="loginForm" class="auth-form">
+      <input type="email" id="loginEmail" placeholder="Email" required autocomplete="email" />
+      <input type="password" id="loginPassword" placeholder="Password" required autocomplete="current-password" />
+      <button type="submit" class="btn btn-primary">Sign in</button>
+    </form>
+    <button id="showRegisterBtn" class="btn-link">Need an account? Register</button>
+
+    <form id="registerForm" class="auth-form hidden">
+      <input type="email" id="registerEmail" placeholder="Email" required autocomplete="email" />
+      <input type="password" id="registerPassword" placeholder="Password (min 8 chars)" required minlength="8" autocomplete="new-password" />
+      <button type="submit" class="btn btn-primary">Create account</button>
+    </form>
+    <button id="showLoginBtn" class="btn-link hidden">Have an account? Sign in</button>
+
+    <p class="auth-error" id="authError"></p>
+  </section>
+
+  <!-- ===== Main view (shown once logged in) ===== -->
+  <div id="mainSection" class="hidden">
+    <header>
+      <h1>Browsing History</h1>
+      <div class="account-row">
+        <span id="accountEmail" class="account-email"></span>
+        <button id="logoutBtn" class="btn-link">Sign out</button>
+      </div>
+      <div class="sync-row">
+        <button id="syncBtn" class="btn btn-primary">Sync all history to backend</button>
+      </div>
+      <p id="syncStatus" class="sync-status"></p>
+      <div class="controls">
+        <input type="search" id="searchInput" placeholder="Filter by title or URL..." />
+        <select id="rangeSelect">
+          <option value="1">Last 24 hours</option>
+          <option value="7" selected>Last 7 days</option>
+          <option value="30">Last 30 days</option>
+          <option value="0">All time</option>
+        </select>
+      </div>
+    </header>
+
+    <div id="status" class="status"></div>
+
+    <table id="historyTable">
+      <thead>
+        <tr>
+          <th data-sort="title">Title</th>
+          <th data-sort="url">URL</th>
+          <th data-sort="lastVisitTime">Last Visit</th>
+          <th data-sort="visitCount">Visits</th>
+        </tr>
+      </thead>
+      <tbody id="historyBody">
+        <!-- rows injected by popup.js -->
+      </tbody>
+    </table>
+
+    <footer>
+      <span id="countLabel"></span>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,235 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  width: 480px;
+  max-height: 620px;
+  overflow-y: auto;
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 13px;
+  color: #1f2328;
+  background: #ffffff;
+}
+
+.hidden { display: none !important; }
+
+/* ===== Auth screen ===== */
+.auth-section {
+  padding: 20px 18px;
+}
+.auth-section h1 {
+  font-size: 16px;
+}
+.auth-tag {
+  font-size: 12px;
+  color: #6b7280;
+  margin: 0 0 16px;
+}
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.auth-form input {
+  padding: 8px 10px;
+  border: 1px solid #d0d5dd;
+  border-radius: 6px;
+  font-size: 12px;
+}
+.btn {
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid #d0d5dd;
+  background: #fff;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.btn-primary {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #fff;
+}
+.btn-primary:hover { background: #1d4ed8; }
+.btn-primary:disabled { background: #93b4f0; border-color: #93b4f0; cursor: default; }
+.btn-link {
+  background: none;
+  border: none;
+  color: #2563eb;
+  font-size: 12px;
+  cursor: pointer;
+  padding: 4px 0;
+  display: block;
+}
+.auth-error {
+  color: #dc2626;
+  font-size: 12px;
+  min-height: 14px;
+  margin: 8px 0 0;
+}
+
+/* ===== Account / sync row (inside main header) ===== */
+.account-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.account-email {
+  font-size: 11px;
+  color: #6b7280;
+}
+.sync-row {
+  margin-bottom: 4px;
+}
+.sync-row .btn {
+  width: 100%;
+}
+.sync-status {
+  font-size: 11px;
+  color: #6b7280;
+  margin: 0 0 8px;
+  min-height: 14px;
+}
+.sync-status.sync-error { color: #dc2626; }
+.sync-status.sync-success { color: #16a34a; }
+
+header {
+  padding: 12px 14px 8px;
+  border-bottom: 1px solid #e5e7eb;
+  position: sticky;
+  top: 0;
+  background: #fff;
+  z-index: 1;
+}
+
+h1 {
+  font-size: 15px;
+  margin: 0 0 8px;
+  font-weight: 600;
+}
+
+.controls {
+  display: flex;
+  gap: 6px;
+}
+
+#searchInput {
+  flex: 1;
+  padding: 6px 8px;
+  border: 1px solid #d0d5dd;
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+#rangeSelect {
+  padding: 6px 8px;
+  border: 1px solid #d0d5dd;
+  border-radius: 6px;
+  font-size: 12px;
+  background: #fff;
+}
+
+.status {
+  padding: 6px 14px;
+  font-size: 12px;
+  color: #6b7280;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead th {
+  background: #f9fafb;
+  text-align: left;
+  padding: 6px 8px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #6b7280;
+  cursor: pointer;
+  border-bottom: 1px solid #e5e7eb;
+  user-select: none;
+}
+
+thead th:hover {
+  color: #111827;
+}
+
+tbody tr {
+  border-bottom: 1px solid #f1f2f4;
+}
+
+tbody tr:hover {
+  background: #f9fafb;
+}
+
+td {
+  padding: 6px 8px;
+  vertical-align: top;
+}
+
+.title-cell {
+  max-width: 180px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.url-cell {
+  max-width: 160px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.url-cell a {
+  color: #2563eb;
+  text-decoration: none;
+}
+
+.url-cell a:hover {
+  text-decoration: underline;
+}
+
+.time-cell,
+.count-cell {
+  white-space: nowrap;
+  color: #4b5563;
+}
+
+.count-cell {
+  text-align: right;
+}
+
+tbody {
+  display: block;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+thead,
+tbody tr {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+}
+
+footer {
+  padding: 8px 14px;
+  border-top: 1px solid #e5e7eb;
+  font-size: 11px;
+  color: #6b7280;
+}
+
+.empty-row td {
+  text-align: center;
+  color: #9ca3af;
+  padding: 24px 8px;
+}
